@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+
+# Virtual env
+.venv/
+venv/
+env/
+
+# Logs
+*.log
+logs/
+
+# Build artifacts
+build/
+dist/
+*.spec
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Runtime browser profiles
+.xiaohongshu_auto_responder/
+.xiaohongshu_browser/
+
+# Playwright local state (if any in repo)
+playwright/.cache/

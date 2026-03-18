@@ -1,0 +1,78 @@
+# 社交媒体自动回复配置
+
+# Ollama 本地 AI 配置
+ollama:
+  base_url: "http://localhost:11434"
+  model: "qwen3:8b"  # 可选: "llama2", "mistral" 等
+  timeout: 30
+
+# 平台配置
+platform:
+  # 小红书 / 抖音 / 快手 等
+  name: "xiaohongshu"  # "douyin", "kuaishou"
+  headless: false  # 是否无头模式（可视化调试可设为 false）
+  timeout: 30000
+
+# 监控设置
+monitoring:
+  check_interval: 300  # 每 5 分钟检查一次（秒）
+  max_retries: 3
+  retry_delay: 10
+
+# 登录配置
+login:
+  qr_code_timeout: 60  # 扫码超时时间（秒）
+  login_method: "qrcode"  # "qrcode" 或 "account"
+  # 如果用账号登录
+  # username: "your_email@example.com"
+  # password: "your_password"
+
+# 意图识别规则
+intent_rules:
+  system_prompt: |
+    你是一个社交媒体评论分析助手。
+    分析用户评论，识别以下意图之一：
+    1. "price_inquiry" - 询问价格、支付等商业问题
+    2. "praise" - 纯粹的夸奖、点赞
+    3. "question" - 提问或咨询（非价格相关）
+    4. "complaint" - 投诉或负面反馈
+    5. "other" - 其他
+
+    只回复 JSON 格式:
+    {"intent": "...", "reason": "..."}
+  
+  # 自动回复模板
+  responses:
+    price_inquiry: "私信我帮你解答～"
+    praise: "谢谢亲的支持！😊"
+    question: "感谢提问，稍后给你详细回复哦~"
+    complaint: "非常抱歉，私信详聊改进方案"
+    other: "感谢评论！"
+
+# 选择器配置 (针对不同平台调整)
+selectors:
+  comments_container: ".interaction-list, .interaction-container, .comment-list"  # 评论列表容器
+  individual_comment: ".interaction-item, .comment-item"  # 单条评论（后续按“作者”标记过滤）
+  comment_text: ".interaction-content, .comment-text"        # 评论文本
+  reply_button: "button:has(svg.reply-icon), .reply-btn, .reply-button, .reply-icon, svg.reply-icon"  # 回复按钮
+  reply_input: "p#content-textarea.content-input, p#content-textarea, .content-input[contenteditable='true'], [contenteditable='true'].content-input, textarea.comment-input, .comment-input, .reply-input"          # 回复输入框
+  submit_button: "#noteContainer > div.interaction-container > div.interactions.engage-bar > div > div > div.bottom > div > div.right-btn-area > button.btn.submit.gray, #noteContainer > div.interaction-container > div.interactions.engage-bar > div > div > div.bottom > div > div.right-btn-area > button.btn.submit, button.submit, .submit-button, button:has-text('发送')"      # 发送按钮
+  refresh_button: ".refresh-button"    # 刷新按钮
+
+# 日志配置
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  log_file: "auto_responder.log"
+  max_file_size: 10485760  # 10MB
+  backup_count: 5
+
+# 代理配置 (可选)
+proxy:
+  enabled: false
+  # url: "http://proxy:port"
+
+# 功能开关
+features:
+  auto_reply_enabled: true
+  preview_mode: false  # 预览模式：显示要发送的内容但不实际发送
+  verbose_logging: true
